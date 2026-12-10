@@ -29,6 +29,9 @@ import UsersPage from './pages/UsersPage';
 import Profile from './pages/Profile';
 import StudyNotes from './pages/StudyNotes';
 import StudyGoals from './pages/StudyGoals';
+import StudySessions from './pages/StudySessions';
+import Flashcards from './pages/Flashcards';
+import CourseReviews from './pages/CourseReviews';
 
 function Guard({ children }) {
   const { user } = useAuth();
@@ -44,6 +47,8 @@ function Shell() {
     ['/', 'Dashboard', LayoutDashboard],
     ['/courses', 'Course catalogue', BookOpen],
     ['/profile','My profile',UserRound],
+    ['/reviews','Course reviews',BookOpen],
+    ...(user.role==='STUDENT'?[['/sessions','Study sessions',ClipboardList],['/flashcards','Flashcards',BookOpen]]:[]),
     ...(user.role==='STUDENT'?[['/notes','Study notes',ClipboardList],['/goals','Study goals',ClipboardList]]:[]),
     ...(user.role === 'STUDENT' ? [['/learning', 'My learning', GraduationCap]] : []),
     ...(user.role !== 'STUDENT'
@@ -134,6 +139,9 @@ function Shell() {
         <Routes>
           <Route path="/" element={<Dashboard />} />
           <Route path="/courses" element={<Courses />} />
+          <Route path="/reviews" element={<CourseReviews/>}/>
+          <Route path="/sessions" element={user.role==='STUDENT'?<StudySessions/>:<Navigate to="/" replace/>}/>
+          <Route path="/flashcards" element={user.role==='STUDENT'?<Flashcards/>:<Navigate to="/" replace/>}/>
           <Route path="/profile" element={<Profile onSaved={updateProfile}/>}/>
           <Route path="/goals" element={user.role==='STUDENT'?<StudyGoals/>:<Navigate to="/" replace/>}/>
           <Route path="/notes" element={user.role==='STUDENT'?<StudyNotes/>:<Navigate to="/" replace/>}/>
