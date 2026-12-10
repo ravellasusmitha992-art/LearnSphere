@@ -14,7 +14,7 @@ public class StudyAnalyticsController {
  @GetMapping public Map<String,Object> summary(@RequestParam(defaultValue="7") int days,@RequestParam(required=false) LocalDate end){
   User u=current.get();if(u.getRole()!=Role.STUDENT)throw new AccessDeniedException("Student access required");
   if(days!=7&&days!=30&&days!=90)throw new IllegalArgumentException("Choose 7, 30 or 90 days");
-  if(end==null)end=LocalDate.now();LocalDate start=end.minusDays(days-1);Long id=u.getId();
+  if(end==null)end=LocalDate.now();if(end.isAfter(LocalDate.now()))throw new IllegalArgumentException("Ending date cannot be in the future");LocalDate start=end.minusDays(days-1);Long id=u.getId();
   Map<LocalDate,Long> daily=new LinkedHashMap<>();Map<String,Long> topics=new TreeMap<>();
   for(int i=0;i<days;i++)daily.put(start.plusDays(i),0L);
   var entries=sessions.findByStudentIdAndStudyDateBetweenOrderByStudyDateAsc(id,start,end);
