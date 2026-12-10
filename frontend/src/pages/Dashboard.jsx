@@ -89,7 +89,7 @@ export default function Dashboard() {
         </div>
 
         <Link to="/courses" className="text-link">
-          View all courses <ArrowUpRight size={15} />
+          Browse all courses <ArrowUpRight size={15} />
         </Link>
       </div>
 
