@@ -85,7 +85,7 @@ export default function Dashboard() {
       <div className="section-title">
         <div>
           <p className="kicker">DISCOVER</p>
-          <h2>Featured courses</h2>
+          <h2>Explore Featured Courses</h2>
         </div>
 
         <Link to="/courses" className="text-link">
