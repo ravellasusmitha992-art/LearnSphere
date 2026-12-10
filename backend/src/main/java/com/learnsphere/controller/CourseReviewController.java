@@ -9,6 +9,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.http.HttpStatus;
 import java.util.*;
+@Transactional
 @RestController @RequestMapping("/api/reviews")
 public class CourseReviewController {
  private final CourseReviewRepository reviews;private final CourseRepository courses;private final EnrollmentRepository enrollments;private final CurrentUser current;
