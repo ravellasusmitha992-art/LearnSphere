@@ -75,7 +75,7 @@ export default function Dashboard() {
             <strong>{value}</strong>
             <small>
               {i === 0
-                ? 'Your learning snapshot'
+                ? 'Your progress at a glance'
                 : 'Live from your learning space'}
             </small>
           </div>
