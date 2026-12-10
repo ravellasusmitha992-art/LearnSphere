@@ -111,7 +111,7 @@ export default function MyLearning() {
 
           {selected && !lessons.length && (
             <p className="muted">
-              No lessons have been added to this course yet.
+              Lessons for this course will appear here soon.
             </p>
           )}
 
