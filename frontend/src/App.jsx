@@ -32,6 +32,10 @@ import StudyGoals from './pages/StudyGoals';
 import StudySessions from './pages/StudySessions';
 import Flashcards from './pages/Flashcards';
 import CourseReviews from './pages/CourseReviews';
+import StudyPlanner from './pages/StudyPlanner';
+import Resources from './pages/Resources';
+import StudyAnalytics from './pages/StudyAnalytics';
+import RevisionPractice from './pages/RevisionPractice';
 
 function Guard({ children }) {
   const { user } = useAuth();
@@ -48,6 +52,7 @@ function Shell() {
     ['/courses', 'Course catalogue', BookOpen],
     ['/profile','My profile',UserRound],
     ['/reviews','Course reviews',BookOpen],
+    ...(user.role==='STUDENT'?[['/planner','Study planner',ClipboardList],['/resources','Resources',BookOpen],['/analytics','Study analytics',LayoutDashboard],['/practice','Revision practice',GraduationCap]]:[]),
     ...(user.role==='STUDENT'?[['/sessions','Study sessions',ClipboardList],['/flashcards','Flashcards',BookOpen]]:[]),
     ...(user.role==='STUDENT'?[['/notes','Study notes',ClipboardList],['/goals','Study goals',ClipboardList]]:[]),
     ...(user.role === 'STUDENT' ? [['/learning', 'My learning', GraduationCap]] : []),
@@ -139,6 +144,10 @@ function Shell() {
         <Routes>
           <Route path="/" element={<Dashboard />} />
           <Route path="/courses" element={<Courses />} />
+          <Route path="/planner" element={user.role==='STUDENT'?<StudyPlanner/>:<Navigate to="/" replace/>}/>
+          <Route path="/resources" element={user.role==='STUDENT'?<Resources/>:<Navigate to="/" replace/>}/>
+          <Route path="/analytics" element={user.role==='STUDENT'?<StudyAnalytics/>:<Navigate to="/" replace/>}/>
+          <Route path="/practice" element={user.role==='STUDENT'?<RevisionPractice/>:<Navigate to="/" replace/>}/>
           <Route path="/reviews" element={<CourseReviews/>}/>
           <Route path="/sessions" element={user.role==='STUDENT'?<StudySessions/>:<Navigate to="/" replace/>}/>
           <Route path="/flashcards" element={user.role==='STUDENT'?<Flashcards/>:<Navigate to="/" replace/>}/>
