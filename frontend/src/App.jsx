@@ -40,7 +40,7 @@ function Shell() {
   const links = [
     ['/', 'Dashboard', LayoutDashboard],
     ['/courses', 'Course catalogue', BookOpen],
-    ['/learning', 'My learning', GraduationCap],
+    ...(user.role === 'STUDENT' ? [['/learning', 'My learning', GraduationCap]] : []),
     ...(user.role !== 'STUDENT'
       ? [['/manage', 'Manage courses', ClipboardList]]
       : []),
@@ -112,14 +112,12 @@ function Shell() {
           </div>
 
           <div className="top-actions">
-            <div className="top-search">
+            <button className="top-search" onClick={()=>nav('/courses')}>
               <Search size={16} />
               <span>Search courses</span>
-            </div>
-
-            <button className="icon-btn" aria-label="Notifications">
-              <Bell size={18} />
             </button>
+
+            
 
             <div className="top-user">
               <UserRound size={17} />
@@ -131,9 +129,9 @@ function Shell() {
         <Routes>
           <Route path="/" element={<Dashboard />} />
           <Route path="/courses" element={<Courses />} />
-          <Route path="/learning" element={<MyLearning />} />
-          <Route path="/manage" element={<Manage />} />
-          <Route path="/users" element={<UsersPage />} />
+          <Route path="/learning" element={user.role==='STUDENT'?<MyLearning />:<Navigate to="/" replace/>} />
+          <Route path="/manage" element={user.role!=='STUDENT'?<Manage />:<Navigate to="/" replace/>} />
+          <Route path="/users" element={user.role==='ADMIN'?<UsersPage />:<Navigate to="/" replace/>} />
           <Route path="*" element={<Navigate to="/" />} />
         </Routes>
       </section>
