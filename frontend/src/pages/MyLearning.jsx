@@ -80,7 +80,7 @@ export default function MyLearning() {
         </section>
 
         <section className="panel lesson-panel">
-          <h2>Course lessons</h2>
+          <h2>Lessons in This Course</h2>
 
           {lessons.map((l) => (
             <div className="lesson-row" key={l.id}>
