@@ -10,7 +10,7 @@ import java.util.List;
  .requestMatchers(HttpMethod.POST,"/api/courses/*/enroll").hasRole("STUDENT")
  .requestMatchers("/api/courses/**").hasAnyRole("INSTRUCTOR","ADMIN")
  .requestMatchers("/api/lesson-management/**").hasAnyRole("INSTRUCTOR","ADMIN")
- .requestMatchers("/api/bookmarks/**","/api/goals/**","/api/notes/**").hasRole("STUDENT")
+ .requestMatchers("/api/bookmarks/**","/api/goals/**","/api/notes/**","/api/study-sessions/**","/api/flashcards/**").hasRole("STUDENT")
  .requestMatchers("/api/users/**").hasRole("ADMIN")
  .anyRequest().authenticated()).exceptionHandling(e->e.authenticationEntryPoint((req,res,ex)->res.sendError(401)).accessDeniedHandler((req,res,ex)->res.sendError(403))).addFilterBefore(jwt,UsernamePasswordAuthenticationFilter.class).build();}
  @Bean CorsConfigurationSource cors(){CorsConfiguration c=new CorsConfiguration();c.setAllowedOrigins(List.of("http://localhost:5173"));c.setAllowedMethods(List.of("GET","POST","PUT","PATCH","DELETE","OPTIONS"));c.setAllowedHeaders(List.of("*"));c.setAllowCredentials(true);UrlBasedCorsConfigurationSource s=new UrlBasedCorsConfigurationSource();s.registerCorsConfiguration("/**",c);return s;}
