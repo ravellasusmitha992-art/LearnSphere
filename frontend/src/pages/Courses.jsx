@@ -12,6 +12,8 @@ export default function Courses() {
   const [enrolled, setEnrolled] = useState([]);
   const [q, setQ] = useState('');
   const [category, setCategory] = useState('All');
+  const [level, setLevel] = useState('All');
+  const [order, setOrder] = useState('recent');
   const [msg, setMsg] = useState('');
 
   async function load() {
@@ -25,7 +27,7 @@ export default function Courses() {
   }
 
   useEffect(() => {
-    load();
+    load().catch(()=>setMsg("Unable to load courses."));
   }, []);
 
   const categories = [
@@ -38,18 +40,19 @@ export default function Courses() {
       courses.filter(
         (c) =>
           (category === 'All' || c.category === category) &&
+          (level === 'All' || c.level === level) &&
           (c.title + ' ' + c.description + ' ' + c.instructor)
             .toLowerCase()
             .includes(q.toLowerCase())
-      ),
-    [courses, q, category]
+      ).sort((a,b)=>order==='popular'?b.enrolledCount-a.enrolledCount:order==='title'?a.title.localeCompare(b.title):0),
+    [courses, q, category, level, order]
   );
 
   async function enroll(id) {
     try {
       await api.post(`/courses/${id}/enroll`);
       setMsg('You are enrolled successfully.');
-      load();
+      load().catch(()=>setMsg("Unable to load courses."));
     } catch (e) {
       setMsg(e.response?.data?.message || 'Unable to enroll.');
     }
@@ -85,6 +88,8 @@ export default function Courses() {
             <option key={x}>{x}</option>
           ))}
         </select>
+        <select aria-label="Difficulty" value={level} onChange={e=>setLevel(e.target.value)}>{["All","Beginner","Intermediate","Advanced"].map(x=><option key={x}>{x}</option>)}</select>
+        <select aria-label="Sort courses" value={order} onChange={e=>setOrder(e.target.value)}><option value="recent">Recent</option><option value="popular">Most enrolled</option><option value="title">Title A–Z</option></select>
       </div>
 
       {msg && <p className="notice">{msg}</p>}
