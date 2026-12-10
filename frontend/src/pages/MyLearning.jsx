@@ -28,8 +28,8 @@ export default function MyLearning() {
     try{const r = await api.get(`/lessons/course/${id}`);if(version===request.current)setLessons(r.data);}catch{if(version===request.current)setMsg("Unable to load lessons.");}
   }
 
-  async function complete(id) {
-    try{await api.post(`/lessons/${id}/complete`);await load();}catch{setMsg("Unable to update progress.");return;}
+  async function complete(id,undo=false) {
+    try{if(undo)await api.delete(`/lessons/${id}/complete`);else await api.post(`/lessons/${id}/complete`);await load();}catch{setMsg("Unable to update progress.");return;}
 
     if (selected) {
       open(selected);
@@ -102,7 +102,7 @@ export default function MyLearning() {
 
               {l.completed ? (
                 <span className="completed">
-                  <CheckCircle size={15} /> Done
+                  <CheckCircle size={15} /> Done <button className="secondary" onClick={()=>complete(l.id,true)}>Undo</button>
                 </span>
               ) : (
                 <button
