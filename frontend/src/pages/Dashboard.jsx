@@ -61,7 +61,7 @@ export default function Dashboard() {
         </div>
 
         <Link className="primary" to="/courses">
-          Explore courses <ArrowUpRight size={16} />
+          Find courses <ArrowUpRight size={16} />
         </Link>
       </div>
 
