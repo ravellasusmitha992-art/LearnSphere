@@ -10,6 +10,10 @@ export default function Courses() {
 
   const [courses, setCourses] = useState([]);
   const [enrolled, setEnrolled] = useState([]);
+  const [saved,setSaved]=useState([]);
+  const [onlySaved,setOnlySaved]=useState(false);
+  const [saving,setSaving]=useState(null);
+  async function toggleSaved(id){setSaving(id);try{if(saved.includes(id)){await api.delete(`/bookmarks/${id}`);setSaved(old=>old.filter(x=>x!==id));}else{await api.put(`/bookmarks/${id}`);setSaved(old=>[...old,id]);}}catch(e){setMsg(e.response?.data?.message||'Unable to update saved courses.');}finally{setSaving(null);}}
   const [q, setQ] = useState('');
   const [category, setCategory] = useState('All');
   const [level, setLevel] = useState('All');
@@ -23,6 +27,7 @@ export default function Courses() {
     if (user.role === 'STUDENT') {
       const e = await api.get('/enrollments/me');
       setEnrolled(e.data.map((x) => x.courseId));
+      const bookmarks=await api.get('/bookmarks');setSaved(bookmarks.data);
     }
   }
 
@@ -39,13 +44,14 @@ export default function Courses() {
     () =>
       courses.filter(
         (c) =>
+          (!onlySaved||saved.includes(c.id)) &&
           (category === 'All' || c.category === category) &&
           (level === 'All' || c.level === level) &&
           (c.title + ' ' + c.description + ' ' + c.instructor)
             .toLowerCase()
             .includes(q.toLowerCase())
       ).sort((a,b)=>order==='popular'?b.enrolledCount-a.enrolledCount:order==='title'?a.title.localeCompare(b.title):0),
-    [courses, q, category, level, order]
+    [courses, q, category, level, order, onlySaved, saved]
   );
 
   async function enroll(id) {
@@ -94,6 +100,7 @@ export default function Courses() {
 
       {msg && <p className="notice">{msg}</p>}
 
+      {user.role==='STUDENT'&&<button className="secondary" onClick={()=>setOnlySaved(v=>!v)}>{onlySaved?'Show all courses':'Show saved courses'}</button>}
       <div className="course-grid">
         {shown.map((c) => (
           <article className="course-card" key={c.id}>
@@ -119,6 +126,7 @@ export default function Courses() {
                 </span>
               </div>
 
+              {user.role==='STUDENT'&&<button className="secondary full-btn" disabled={saving!==null} onClick={()=>toggleSaved(c.id)}>{saved.includes(c.id)?'Remove saved course':'Save for later'}</button>}
               {user.role === 'STUDENT' && (
                 <button
                   className="primary full-btn"
