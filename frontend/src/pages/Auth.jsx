@@ -59,7 +59,7 @@ export default function Auth({ register = false }) {
         <p className="muted">
           {register
             ? 'Start learning with a structured course experience.'
-            : 'Sign in to continue your learning journey.'}
+            : 'Sign in and pick up your learning journey.'}
         </p>
 
         <form onSubmit={submit}>
