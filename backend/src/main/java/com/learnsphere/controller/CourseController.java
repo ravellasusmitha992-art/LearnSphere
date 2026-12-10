@@ -1,0 +1,19 @@
+package com.learnsphere.controller;
+import com.learnsphere.model.*;import com.learnsphere.repo.*;import com.learnsphere.service.CurrentUser;
+import jakarta.validation.Valid;import jakarta.validation.constraints.NotBlank;import org.springframework.http.*;import org.springframework.web.bind.annotation.*;import java.util.*;
+@RestController @RequestMapping("/api/courses") public class CourseController {
+ private final CourseRepository courses;private final EnrollmentRepository enrollments;private final CurrentUser current;
+ public CourseController(CourseRepository c,EnrollmentRepository e,CurrentUser u){courses=c;enrollments=e;current=u;}
+ public record CourseRequest(@NotBlank String title,@NotBlank String category,String description,String level,String thumbnailUrl,Integer durationHours,Boolean published){}
+ @GetMapping public List<Map<String,Object>> all(){return courses.findAll().stream().filter(c->c.isPublished()||c.getInstructor().getId().equals(current.get().getId())||current.get().getRole()==Role.ADMIN).sorted(Comparator.comparing(Course::getCreatedAt).reversed()).map(this::view).toList();}
+ @GetMapping("/{id}") public Map<String,Object> one(@PathVariable Long id){return view(find(id));}
+ @PostMapping public ResponseEntity<?> create(@Valid @RequestBody CourseRequest r){Course c=new Course();copy(r,c);c.setInstructor(current.get());return ResponseEntity.status(201).body(view(courses.save(c)));}
+ @PutMapping("/{id}") public Map<String,Object> update(@PathVariable Long id,@Valid @RequestBody CourseRequest r){Course c=find(id);authorize(c);copy(r,c);return view(courses.save(c));}
+ @DeleteMapping("/{id}") public ResponseEntity<?> delete(@PathVariable Long id){Course c=find(id);authorize(c);courses.delete(c);return ResponseEntity.noContent().build();}
+ @PostMapping("/{id}/enroll") public ResponseEntity<?> enroll(@PathVariable Long id){User u=current.get();if(u.getRole()!=Role.STUDENT)return ResponseEntity.status(403).body(Map.of("message","Only students can enroll"));Course c=find(id);if(enrollments.existsByCourseIdAndStudentId(id,u.getId()))return ResponseEntity.badRequest().body(Map.of("message","Already enrolled"));Enrollment e=new Enrollment();e.setCourse(c);e.setStudent(u);enrollments.save(e);return ResponseEntity.status(201).body(Map.of("message","Enrollment successful"));}
+ @GetMapping("/{id}/students") public List<Map<String,Object>> students(@PathVariable Long id){Course c=find(id);authorize(c);return enrollments.findAll().stream().filter(e->e.getCourse().getId().equals(id)).map(e->Map.<String,Object>of("id",e.getStudent().getId(),"fullName",e.getStudent().getFullName(),"email",e.getStudent().getEmail(),"status",e.getStatus().name())).toList();}
+ private Course find(Long id){return courses.findById(id).orElseThrow(()->new NoSuchElementException("Course not found"));}
+ private void authorize(Course c){User u=current.get();if(u.getRole()!=Role.ADMIN&&!c.getInstructor().getId().equals(u.getId()))throw new org.springframework.security.access.AccessDeniedException("You cannot manage this course");}
+ private void copy(CourseRequest r,Course c){c.setTitle(r.title());c.setCategory(r.category());c.setDescription(r.description());c.setLevel(r.level());c.setThumbnailUrl(r.thumbnailUrl());c.setDurationHours(r.durationHours());c.setPublished(r.published()==null||r.published());}
+ private Map<String,Object> view(Course c){return Map.of("id",c.getId(),"title",c.getTitle(),"category",c.getCategory(),"description",Objects.toString(c.getDescription(),""),"level",Objects.toString(c.getLevel(),"Beginner"),"thumbnailUrl",Objects.toString(c.getThumbnailUrl(),""),"durationHours",Objects.toString(c.getDurationHours(),""),"published",c.isPublished(),"instructor",c.getInstructor().getFullName(),"instructorId",c.getInstructor().getId(),"enrolledCount",enrollments.countByCourseId(c.getId()));}
+}

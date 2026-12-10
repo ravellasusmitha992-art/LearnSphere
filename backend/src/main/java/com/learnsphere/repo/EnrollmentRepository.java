@@ -1,0 +1,3 @@
+package com.learnsphere.repo;
+import com.learnsphere.model.Enrollment; import java.util.List; import org.springframework.data.jpa.repository.JpaRepository;
+public interface EnrollmentRepository extends JpaRepository<Enrollment,Long>{List<Enrollment> findByStudentIdOrderByEnrolledAtDesc(Long id);boolean existsByCourseIdAndStudentId(Long courseId,Long studentId);long countByCourseId(Long id);}
