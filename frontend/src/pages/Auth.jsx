@@ -13,6 +13,7 @@ export default function Auth({ register = false }) {
     password: '',
   });
 
+  const [visible,setVisible]=useState(false);
   const [err, setErr] = useState('');
   const [busy, setBusy] = useState(false);
 
@@ -89,15 +90,18 @@ export default function Auth({ register = false }) {
           <label>
             Password
             <input
-              type="password"
+              type={visible?"text":"password"}
               name="password"
-              minLength="8"
+              minLength={register?8:undefined}
+              maxLength={72}
+              autoComplete={register?"new-password":"current-password"}
               value={f.password}
               onChange={ch}
               required
             />
           </label>
 
+          <button type="button" className="secondary" onClick={()=>setVisible(v=>!v)}>{visible?"Hide password":"Show password"}</button>
           {err && <p className="error">{err}</p>}
 
           <button className="primary full-btn" disabled={busy}>
