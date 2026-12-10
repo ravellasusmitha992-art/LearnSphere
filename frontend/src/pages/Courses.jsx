@@ -62,7 +62,7 @@ export default function Courses() {
           <p className="kicker">LEARN SOMETHING NEW</p>
           <h1>Explore Course Catalogue</h1>
           <p className="muted">
-            Explore courses designed to build practical skills.
+            Discover courses that help you grow your knowledge and skills.
           </p>
         </div>
       </div>
