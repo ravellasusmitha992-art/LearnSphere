@@ -8,6 +8,7 @@ export default function MyLearning() {
   const [items, setItems] = useState([]);
   const [selected, setSelected] = useState(null);
   const [lessons, setLessons] = useState([]);
+  const [filter,setFilter]=useState("all");
   const [msg, setMsg] = useState('');
   const request = useRef(0);
 
@@ -53,7 +54,8 @@ export default function MyLearning() {
         <section className="panel">
           <h2>Your Enrolled Courses</h2>
 
-          {items.map((x) => (
+          <label className="stack-form">Filter courses<select value={filter} onChange={e=>setFilter(e.target.value)}><option value="all">All courses</option><option value="ACTIVE">In progress</option><option value="COMPLETED">Completed</option></select></label>
+          {items.filter(x=>filter==="all"||x.status===filter).map((x) => (
             <button
               className={`learning-item ${
                 selected === x.courseId ? 'selected' : ''
@@ -70,6 +72,7 @@ export default function MyLearning() {
                 <small>
                   {x.category} · {x.status} · {x.completedCount || 0}/{x.lessonCount || 0} lessons
                 </small>
+                <progress className="course-progress" aria-label={`Progress in ${x.title}`} value={x.completedCount||0} max={x.lessonCount||1}/>
               </span>
             </button>
           ))}
