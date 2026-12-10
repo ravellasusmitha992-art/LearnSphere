@@ -40,7 +40,7 @@ export default function MyLearning() {
       <div className="page-heading">
         <div>
           <p className="kicker">YOUR PROGRESS</p>
-          <h1>My learning</h1>
+          <h1>My Learning Journey</h1>
           <p className="muted">Continue where you left off.</p>
         </div>
       </div>
