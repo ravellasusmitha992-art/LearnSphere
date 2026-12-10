@@ -71,7 +71,7 @@ export default function Courses() {
         <div className="search-box">
           <Search size={17} />
           <input
-            placeholder="Search courses or instructors"
+            placeholder="Search by course title, topic, or instructor"
             value={q}
             onChange={(e) => setQ(e.target.value)}
           />
