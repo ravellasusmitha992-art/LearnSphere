@@ -52,7 +52,7 @@ export default function Auth({ register = false }) {
           <GraduationCap /> Learn<span>Sphere</span>
         </div>
 
-        <p className="kicker">LEARNING MANAGEMENT PLATFORM</p>
+        <p className="kicker">YOUR GATEWAY TO LEARNING</p>
 
         <h1>{register ? 'Create your account' : 'Welcome back'}</h1>
 
