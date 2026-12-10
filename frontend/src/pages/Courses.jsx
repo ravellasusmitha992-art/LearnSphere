@@ -60,7 +60,7 @@ export default function Courses() {
       <div className="page-heading">
         <div>
           <p className="kicker">LEARN SOMETHING NEW</p>
-          <h1>Course catalogue</h1>
+          <h1>Explore Course Catalogue</h1>
           <p className="muted">
             Explore courses designed to build practical skills.
           </p>
