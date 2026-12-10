@@ -1,5 +1,5 @@
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { BookOpen, CheckCircle, PlayCircle } from 'lucide-react';
 
 import api from '../api';
@@ -9,6 +9,7 @@ export default function MyLearning() {
   const [selected, setSelected] = useState(null);
   const [lessons, setLessons] = useState([]);
   const [msg, setMsg] = useState('');
+  const request = useRef(0);
 
   async function load() {
     const r = await api.get('/enrollments/me');
@@ -16,17 +17,18 @@ export default function MyLearning() {
   }
 
   useEffect(() => {
-    load();
+    load().catch(()=>setMsg("Unable to load enrollments."));
   }, []);
 
   async function open(id) {
+    const version = ++request.current;
     setSelected(id);
-    const r = await api.get(`/lessons/course/${id}`);
-    setLessons(r.data);
+    setLessons([]);
+    try{const r = await api.get(`/lessons/course/${id}`);if(version===request.current)setLessons(r.data);}catch{if(version===request.current)setMsg("Unable to load lessons.");}
   }
 
   async function complete(id) {
-    await api.post(`/lessons/${id}/complete`);
+    try{await api.post(`/lessons/${id}/complete`);await load();}catch{setMsg("Unable to update progress.");return;}
 
     if (selected) {
       open(selected);
@@ -66,7 +68,7 @@ export default function MyLearning() {
               <span>
                 <strong>{x.title}</strong>
                 <small>
-                  {x.category} · {x.status}
+                  {x.category} · {x.status} · {x.completedCount || 0}/{x.lessonCount || 0} lessons
                 </small>
               </span>
             </button>
@@ -91,6 +93,7 @@ export default function MyLearning() {
                     {l.sequenceNumber}. {l.title}
                   </strong>
                   <small>{l.content}</small>
+                  {/^https?:\/\//i.test(l.videoUrl||'')&&<a href={l.videoUrl} target="_blank" rel="noopener noreferrer">Watch video</a>}
                 </span>
               </div>
 
