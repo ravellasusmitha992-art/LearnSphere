@@ -56,7 +56,7 @@ export default function Dashboard() {
           <p className="kicker">TUESDAY, DECEMBER 8, 2026</p>
           <h1>Good morning, {user.fullName.split(' ')[0]}</h1>
           <p className="muted">
-            Your learning journey starts with a clear overview.
+            Track your progress and discover new learning opportunities.
           </p>
         </div>
 
