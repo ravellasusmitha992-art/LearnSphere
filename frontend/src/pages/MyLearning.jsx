@@ -11,6 +11,7 @@ export default function MyLearning() {
   const [filter,setFilter]=useState("all");
   const [msg, setMsg] = useState('');
   const request = useRef(0);
+  const [busy,setBusy]=useState(false);
 
   async function load() {
     const r = await api.get('/enrollments/me');
@@ -29,9 +30,10 @@ export default function MyLearning() {
   }
 
   async function complete(id,undo=false) {
-    try{if(undo)await api.delete(`/lessons/${id}/complete`);else await api.post(`/lessons/${id}/complete`);await load();}catch{setMsg("Unable to update progress.");return;}
+    if(busy)return; const version=request.current; setBusy(true);
+    try{if(undo)await api.delete(`/lessons/${id}/complete`);else await api.post(`/lessons/${id}/complete`);await load();}catch{setMsg("Unable to update progress.");return;}finally{setBusy(false);}
 
-    if (selected) {
+    if (selected && version===request.current) {
       open(selected);
     }
 
@@ -102,12 +104,12 @@ export default function MyLearning() {
 
               {l.completed ? (
                 <span className="completed">
-                  <CheckCircle size={15} /> Done <button className="secondary" onClick={()=>complete(l.id,true)}>Undo</button>
+                  <CheckCircle size={15} /> Done <button className="secondary" disabled={busy} onClick={()=>complete(l.id,true)}>Undo</button>
                 </span>
               ) : (
                 <button
                   className="secondary"
-                  onClick={() => complete(l.id)}
+                  disabled={busy} onClick={() => complete(l.id)}
                 >
                   Mark complete
                 </button>
