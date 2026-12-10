@@ -49,7 +49,7 @@ export default function MyLearning() {
 
       <div className="learning-layout">
         <section className="panel">
-          <h2>Enrolled courses</h2>
+          <h2>Your Enrolled Courses</h2>
 
           {items.map((x) => (
             <button
