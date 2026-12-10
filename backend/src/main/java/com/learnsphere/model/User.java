@@ -12,7 +12,7 @@ public class User {
  private String avatarUrl;
  private LocalDateTime createdAt=LocalDateTime.now();
  public Long getId(){return id;} public String getFullName(){return fullName;} public void setFullName(String v){fullName=v;}
- public String getEmail(){return email;} public void setEmail(String v){email=v;} public String getPassword(){return password;} public void setPassword(String v){password=v;}
+ public String getEmail(){return email;} public void setEmail(String v){email=v;} @com.fasterxml.jackson.annotation.JsonIgnore public String getPassword(){return password;} public void setPassword(String v){password=v;}
  public Role getRole(){return role;} public void setRole(Role v){role=v;} public String getHeadline(){return headline;} public void setHeadline(String v){headline=v;}
  public String getAvatarUrl(){return avatarUrl;} public void setAvatarUrl(String v){avatarUrl=v;} public LocalDateTime getCreatedAt(){return createdAt;}
 }
