@@ -36,6 +36,9 @@ import StudyPlanner from './pages/StudyPlanner';
 import Resources from './pages/Resources';
 import StudyAnalytics from './pages/StudyAnalytics';
 import RevisionPractice from './pages/RevisionPractice';
+import Journal from './pages/Journal';
+import ExamReminders from './pages/ExamReminders';
+import Milestones from './pages/Milestones';
 
 function Guard({ children }) {
   const { user } = useAuth();
@@ -52,6 +55,7 @@ function Shell() {
     ['/courses', 'Course catalogue', BookOpen],
     ['/profile','My profile',UserRound],
     ['/reviews','Course reviews',BookOpen],
+    ...(user.role==='STUDENT'?[['/journal','Learning journal',ClipboardList],['/exams','Exam planner',ClipboardList],['/milestones','Study milestones',GraduationCap]]:[]),
     ...(user.role==='STUDENT'?[['/planner','Study planner',ClipboardList],['/resources','Resources',BookOpen],['/analytics','Study analytics',LayoutDashboard],['/practice','Revision practice',GraduationCap]]:[]),
     ...(user.role==='STUDENT'?[['/sessions','Study sessions',ClipboardList],['/flashcards','Flashcards',BookOpen]]:[]),
     ...(user.role==='STUDENT'?[['/notes','Study notes',ClipboardList],['/goals','Study goals',ClipboardList]]:[]),
@@ -148,6 +152,9 @@ function Shell() {
           <Route path="/resources" element={user.role==='STUDENT'?<Resources/>:<Navigate to="/" replace/>}/>
           <Route path="/analytics" element={user.role==='STUDENT'?<StudyAnalytics/>:<Navigate to="/" replace/>}/>
           <Route path="/practice" element={user.role==='STUDENT'?<RevisionPractice/>:<Navigate to="/" replace/>}/>
+          <Route path="/journal" element={user.role==='STUDENT'?<Journal/>:<Navigate to="/" replace/>}/>
+          <Route path="/exams" element={user.role==='STUDENT'?<ExamReminders/>:<Navigate to="/" replace/>}/>
+          <Route path="/milestones" element={user.role==='STUDENT'?<Milestones/>:<Navigate to="/" replace/>}/>
           <Route path="/reviews" element={<CourseReviews/>}/>
           <Route path="/sessions" element={user.role==='STUDENT'?<StudySessions/>:<Navigate to="/" replace/>}/>
           <Route path="/flashcards" element={user.role==='STUDENT'?<Flashcards/>:<Navigate to="/" replace/>}/>
