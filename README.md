@@ -1,4 +1,4 @@
-# LearnSphere — Learning Management System
+# LearnSphere â€” Learning Management System
 
 Advanced Java Full Stack portfolio project with a React dashboard, Spring Boot REST API, JWT authentication, role-based access, and MySQL.
 
@@ -82,3 +82,6 @@ UPDATE users SET role = 'INSTRUCTOR' WHERE email = 'instructor@example.com';
 
 ## Security and production notes
 The JWT secret in the YAML is for local development only. Override it using `JWT_SECRET` with a long random Base64 key in deployed environments. For production, add Flyway migrations, refresh-token rotation, email verification, rate limiting, audit logs, HTTPS, file storage for course media, and secrets management.
+
+## Project Overview
+LearnSphere helps students access courses, track lesson completion, and monitor their learning progress. Instructors can manage course content, while administrators can manage users and platform access.
