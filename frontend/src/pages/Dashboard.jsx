@@ -17,14 +17,11 @@ export default function Dashboard() {
 
   const [data, setData] = useState({});
   const [courses, setCourses] = useState([]);
-  const [enrolled, setEnrolled] = useState([]);
+  const [error,setError]=useState('');
 
   useEffect(() => {
-    api.get('/dashboard').then((r) => setData(r.data));
-    api.get('/courses').then((r) => setCourses(r.data.slice(0, 4)));
-    api.get('/enrollments/me')
-      .then((r) => setEnrolled(r.data))
-      .catch(() => {});
+    api.get('/dashboard').then((r) => setData(r.data)).catch(()=>setError('Unable to load dashboard metrics.'));
+    api.get('/courses').then((r) => setCourses(r.data.filter(c=>c.published).slice(0, 4))).catch(()=>setError('Unable to load courses.'));
   }, []);
 
   const stats =
@@ -32,29 +29,29 @@ export default function Dashboard() {
       ? [
           ['Total courses', data.totalCourses || 0, BookOpen],
           ['Platform users', data.totalUsers || 0, Users],
-          ['Enrolments', enrolled.length, GraduationCap],
-          ['Active catalogue', courses.length, ClipboardCheck],
+          ['Enrolments', data.platformEnrollments || 0, GraduationCap],
+          ['Active catalogue', data.publishedCourses || 0, ClipboardCheck],
         ]
       : user.role === 'INSTRUCTOR'
         ? [
             ['My courses', data.myCourses || 0, BookOpen],
             ['Total learners', data.totalEnrollments || 0, Users],
-            ['Published courses', courses.length, GraduationCap],
+            ['Published catalogue', data.publishedCourses || 0, GraduationCap],
             ['Course catalogue', data.totalCourses || 0, ClipboardCheck],
           ]
         : [
             ['My courses', data.myEnrollments || 0, BookOpen],
-            ['Available courses', data.totalCourses || 0, GraduationCap],
-            ['Lessons completed', 0, ClipboardCheck],
-            ['Learning hours', 0, Users],
+            ['Available courses', data.publishedCourses || 0, GraduationCap],
+            ['Lessons completed', data.lessonsCompleted || 0, ClipboardCheck],
+            ['Courses completed', data.completedCourses || 0, Users],
           ];
 
   return (
     <main className="content">
       <div className="welcome-row">
         <div>
-          <p className="kicker">TUESDAY, DECEMBER 8, 2026</p>
-          <h1>Good morning, {user.fullName.split(' ')[0]}</h1>
+          <p className="kicker">{new Date().toLocaleDateString(undefined,{weekday:"long",year:"numeric",month:"long",day:"numeric"})}</p>
+          <h1>Welcome, {user.fullName.split(' ')[0]}</h1>
           <p className="muted">
             Track your progress and discover new learning opportunities.
           </p>
@@ -65,6 +62,7 @@ export default function Dashboard() {
         </Link>
       </div>
 
+      {error&&<p className="error">{error}</p>}
       <div className="stat-grid">
         {stats.map(([label, value, Icon], i) => (
           <div className="stat-card" key={label}>
