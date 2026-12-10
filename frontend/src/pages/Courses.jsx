@@ -13,6 +13,7 @@ export default function Courses() {
   const [saved,setSaved]=useState([]);
   const [onlySaved,setOnlySaved]=useState(false);
   const [saving,setSaving]=useState(null);
+  const [enrolling,setEnrolling]=useState(null);
   async function toggleSaved(id){setSaving(id);try{if(saved.includes(id)){await api.delete(`/bookmarks/${id}`);setSaved(old=>old.filter(x=>x!==id));}else{await api.put(`/bookmarks/${id}`);setSaved(old=>[...old,id]);}}catch(e){setMsg(e.response?.data?.message||'Unable to update saved courses.');}finally{setSaving(null);}}
   const [q, setQ] = useState('');
   const [category, setCategory] = useState('All');
@@ -55,13 +56,14 @@ export default function Courses() {
   );
 
   async function enroll(id) {
+    if(enrolling!==null)return;setEnrolling(id);
     try {
       await api.post(`/courses/${id}/enroll`);
       setMsg('You are enrolled successfully.');
       load().catch(()=>setMsg("Unable to load courses."));
     } catch (e) {
       setMsg(e.response?.data?.message || 'Unable to enroll.');
-    }
+    } finally {setEnrolling(null);}
   }
 
   return (
@@ -130,7 +132,7 @@ export default function Courses() {
               {user.role === 'STUDENT' && (
                 <button
                   className="primary full-btn"
-                  disabled={enrolled.includes(c.id)}
+                  disabled={enrolling!==null||enrolled.includes(c.id)}
                   onClick={() => enroll(c.id)}
                 >
                   {enrolled.includes(c.id) ? 'Enrolled' : 'Enroll now'}
