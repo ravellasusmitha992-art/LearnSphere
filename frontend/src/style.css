@@ -3,3 +3,6 @@
 /* Interactive controls and readable lesson content */
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #147b61;outline-offset:3px}
 .top-search{background:white;cursor:pointer}.filter-row{flex-wrap:wrap}.lesson-row small{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;font-size:12px}.lesson-row a{color:#147b61;text-decoration:underline}.manage-layout + .panel{margin-top:18px}.manage-course-info{min-width:0;overflow-wrap:anywhere}.filter-row>input{padding:10px;border:1px solid #dfe5ec;border-radius:7px;max-width:100%}@media(max-width:480px){.stat-grid{grid-template-columns:1fr}.top-search span{display:none}.manage-course{flex-wrap:wrap}.lesson-row{align-items:flex-start;flex-wrap:wrap}.content{padding:16px 10px}.two-fields{grid-template-columns:1fr}}
+
+.study-note{border-top:1px solid #dce3e8;padding:16px 0;overflow-wrap:anywhere}.study-note p{white-space:pre-wrap;line-height:1.6}.study-note h3{margin:0 0 8px}.course-progress{display:block;width:100%;max-width:220px;height:10px;margin-top:8px;accent-color:#28766f}.manage-course{flex-wrap:wrap}.stack-form input[readonly]{opacity:.8}
+@media(max-width:640px){.study-note .secondary{margin-bottom:6px}.course-progress{max-width:100%}}
