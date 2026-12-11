@@ -82,7 +82,7 @@ export default function Dashboard() {
 
       <div className="section-title">
         <div>
-          <p className="kicker">EXPLORE COURSES</p>
+          <p className="kicker">COURSE LIBRARY</p>
           <h2>Available Courses</h2>
         </div>
 
