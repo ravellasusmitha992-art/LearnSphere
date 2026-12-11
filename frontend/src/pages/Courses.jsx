@@ -1,6 +1,6 @@
 
 import { useEffect, useMemo, useState } from 'react';
-import { Search, BookOpen, Clock, Users } from 'lucide-react';
+import { Search, X, BookOpen, Clock, Users } from 'lucide-react';
 
 import api from '../api';
 import { useAuth } from '../AuthContext';
@@ -86,6 +86,16 @@ export default function Courses() {
             value={q}
             onChange={(e) => setQ(e.target.value)}
           />
+          {q && (
+            <button
+              type="button"
+              className="icon-action"
+              aria-label="Clear search"
+              onClick={() => setQ('')}
+            >
+              <X size={14} />
+            </button>
+          )}
         </div>
 
         <select
