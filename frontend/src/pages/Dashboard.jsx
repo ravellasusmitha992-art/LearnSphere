@@ -82,7 +82,7 @@ export default function Dashboard() {
 
       <div className="section-title">
         <div>
-          <p className="kicker">POPULAR COURSES</p>
+          <p className="kicker">TOP COURSES</p>
           <h2>Featured Courses</h2>
         </div>
 
