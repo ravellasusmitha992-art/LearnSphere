@@ -96,7 +96,7 @@ export default function Dashboard() {
           <article className="course-card" key={c.id}>
             <div className="course-cover">
               <BookOpen size={30} />
-              <span>{c.category}</span>
+              <span>Category: {c.category}</span>
             </div>
 
             <div className="course-body">
