@@ -100,6 +100,10 @@ export default function Courses() {
         <select aria-label="Sort courses" value={order} onChange={e=>setOrder(e.target.value)}><option value="recent">Recent</option><option value="popular">Most enrolled</option><option value="title">Title A–Z</option></select>
       </div>
 
+      <p className="muted" aria-live="polite">
+        {shown.length} {shown.length === 1 ? 'course' : 'courses'} found
+      </p>
+
       {msg && <p className="notice">{msg}</p>}
 
       {user.role==='STUDENT'&&<button className="secondary" onClick={()=>setOnlySaved(v=>!v)}>{onlySaved?'Show all courses':'Show saved courses'}</button>}
