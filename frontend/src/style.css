@@ -26,3 +26,4 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .level-beginner{color:#168264;background:#e9f7f1}.level-intermediate{color:#8a5b0a;background:#fff3d4}.level-advanced{color:#a63d33;background:#fff0ed}.level-enrolled{color:#236a9a;background:#edf5fb}
 .course-share{position:absolute;right:12px;top:10px;padding:6px;border-radius:5px;background:white}
 .course-bookmark{position:absolute;right:44px;top:10px;padding:6px;border-radius:5px;background:white}
+.course-title-match{background:#fff0c2;color:inherit;border-radius:2px;padding:0 1px}

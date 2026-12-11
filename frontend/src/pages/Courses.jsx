@@ -1,9 +1,20 @@
 
-import { useEffect, useMemo, useState } from 'react';
+import { Fragment, useEffect, useMemo, useState } from 'react';
 import { Search, X, BookOpen, Clock, Users, Share2, Bookmark } from 'lucide-react';
 
 import api from '../api';
 import { useAuth } from '../AuthContext';
+
+function highlightTitle(title, search) {
+  if (!search) return title;
+
+  const escapedSearch = search.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return title.split(new RegExp(`(${escapedSearch})`, 'gi')).map((part, index) =>
+    index % 2 === 1
+      ? <mark className="course-title-match" key={index}>{part}</mark>
+      : <Fragment key={index}>{part}</Fragment>
+  );
+}
 
 export default function Courses() {
   const { user } = useAuth();
@@ -198,7 +209,7 @@ export default function Courses() {
               {user.role === 'STUDENT' && enrolled.includes(c.id) && (
                 <span className="level level-enrolled">Enrolled</span>
               )}
-              <h3>{c.title}</h3>
+              <h3>{highlightTitle(c.title, q)}</h3>
               <p>{c.instructor}</p>
               <p className="course-description">{c.description}</p>
 
