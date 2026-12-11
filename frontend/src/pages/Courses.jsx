@@ -138,7 +138,7 @@ export default function Courses() {
             </div>
 
             <div className="course-body">
-              <span className="level">{c.level}</span>
+              <span className={`level level-${c.level.toLowerCase()}`}>{c.level}</span>
               <h3>{c.title}</h3>
               <p>{c.instructor}</p>
               <p className="course-description">{c.description}</p>
