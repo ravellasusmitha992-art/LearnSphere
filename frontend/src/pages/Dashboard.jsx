@@ -100,7 +100,7 @@ export default function Dashboard() {
             </div>
 
             <div className="course-body">
-              <span className="level">Level: {c.level}</span>
+              <span className="level">Course level: {c.level}</span>
               <h3>{c.title}</h3>
               <p>Instructor: {c.instructor}</p>
 
