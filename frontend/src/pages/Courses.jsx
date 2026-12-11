@@ -1,6 +1,6 @@
 
 import { useEffect, useMemo, useState } from 'react';
-import { Search, X, BookOpen, Clock, Users } from 'lucide-react';
+import { Search, X, BookOpen, Clock, Users, Share2 } from 'lucide-react';
 
 import api from '../api';
 import { useAuth } from '../AuthContext';
@@ -36,6 +36,13 @@ export default function Courses() {
     load().catch(()=>setMsg("Unable to load courses."));
   }, []);
 
+  useEffect(() => {
+    const targetId = window.location.hash.slice(1);
+    if (targetId.startsWith('course-')) {
+      document.getElementById(targetId)?.scrollIntoView({ block: 'center' });
+    }
+  }, [courses]);
+
   const categories = [
     'All',
     ...new Set(courses.map((c) => c.category)),
@@ -64,6 +71,27 @@ export default function Courses() {
     } catch (e) {
       setMsg(e.response?.data?.message || 'Unable to enroll.');
     } finally {setEnrolling(null);}
+  }
+
+  async function shareCourse(course) {
+    const url = `${window.location.origin}/courses#course-${course.id}`;
+    if (typeof navigator.share === 'function') {
+      try {
+        await navigator.share({ title: course.title, url });
+      } catch (error) {
+        if (error?.name !== 'AbortError') {
+          setMsg('Unable to share course link.');
+        }
+      }
+      return;
+    }
+
+    try {
+      await navigator.clipboard.writeText(url);
+      setMsg('Course link copied to clipboard.');
+    } catch {
+      setMsg('Unable to copy course link.');
+    }
   }
 
   return (
@@ -131,10 +159,22 @@ export default function Courses() {
       {user.role==='STUDENT'&&<button className="secondary" onClick={()=>setOnlySaved(v=>!v)}>{onlySaved?'Show all courses':'Show saved courses'}</button>}
       <div className="course-grid">
         {shown.map((c) => (
-          <article className="course-card" key={c.id}>
+          <article className="course-card" id={`course-${c.id}`} key={c.id}>
             <div className="course-cover">
               <BookOpen size={30} />
               <span>{c.category}</span>
+              <button
+                type="button"
+                className="icon-action course-share"
+                aria-label={`Share ${c.title}`}
+                title="Share course"
+                onClick={(event) => {
+                  event.stopPropagation();
+                  shareCourse(c);
+                }}
+              >
+                <Share2 size={16} />
+              </button>
             </div>
 
             <div className="course-body">

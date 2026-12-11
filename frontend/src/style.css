@@ -24,3 +24,4 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .timeline-summary{display:grid;gap:8px;margin-bottom:12px}.timeline-summary progress{width:100%}.timeline-entry small{display:block;margin-top:4px}.timeline-entry p{white-space:pre-wrap;overflow-wrap:anywhere}.timeline-entry>div:first-child{min-width:0}.timeline-entry{align-items:flex-start}@media(max-width:700px){.timeline-entry{flex-direction:column}.timeline-entry .workspace-actions{width:100%;flex-wrap:wrap}}
 
 .level-beginner{color:#168264;background:#e9f7f1}.level-intermediate{color:#8a5b0a;background:#fff3d4}.level-advanced{color:#a63d33;background:#fff0ed}.level-enrolled{color:#236a9a;background:#edf5fb}
+.course-share{position:absolute;right:12px;top:10px;padding:6px;border-radius:5px;background:white}
