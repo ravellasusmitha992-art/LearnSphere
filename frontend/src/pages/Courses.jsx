@@ -106,6 +106,18 @@ export default function Courses() {
             <option key={x}>{x}</option>
           ))}
         </select>
+        {(q || category !== 'All') && (
+          <button
+            type="button"
+            className="secondary"
+            onClick={() => {
+              setQ('');
+              setCategory('All');
+            }}
+          >
+            Clear Filters
+          </button>
+        )}
         <select aria-label="Difficulty" value={level} onChange={e=>setLevel(e.target.value)}>{["All","Beginner","Intermediate","Advanced"].map(x=><option key={x}>{x}</option>)}</select>
         <select aria-label="Sort courses" value={order} onChange={e=>setOrder(e.target.value)}><option value="recent">Recent</option><option value="popular">Most enrolled</option><option value="title">Title A–Z</option></select>
       </div>
