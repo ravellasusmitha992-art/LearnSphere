@@ -105,7 +105,7 @@ export default function Dashboard() {
               <p>Instructor: {c.instructor}</p>
 
               <div className="course-meta">
-                <span>{c.durationHours || '—'} total learning hours</span>
+                <span>{c.durationHours || '—'} course duration</span>
                 <span>{c.enrolledCount} enrolled learners</span>
               </div>
             </div>
