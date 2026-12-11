@@ -53,7 +53,7 @@ export default function Dashboard() {
           <p className="kicker">{new Date().toLocaleDateString(undefined,{weekday:"long",year:"numeric",month:"long",day:"numeric"})}</p>
           <h1>Welcome, {user.fullName.split(' ')[0]}</h1>
           <p className="muted">
-            Track your progress and discover new learning opportunities.
+            Monitor your progress and discover new learning opportunities.
           </p>
         </div>
 
