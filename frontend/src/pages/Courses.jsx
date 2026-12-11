@@ -139,6 +139,9 @@ export default function Courses() {
 
             <div className="course-body">
               <span className={`level level-${c.level.toLowerCase()}`}>{c.level}</span>
+              {user.role === 'STUDENT' && enrolled.includes(c.id) && (
+                <span className="level level-enrolled">Enrolled</span>
+              )}
               <h3>{c.title}</h3>
               <p>{c.instructor}</p>
               <p className="course-description">{c.description}</p>
@@ -155,13 +158,13 @@ export default function Courses() {
               </div>
 
               {user.role==='STUDENT'&&<button className="secondary full-btn" disabled={saving!==null} onClick={()=>toggleSaved(c.id)}>{saved.includes(c.id)?'Remove saved course':'Save for later'}</button>}
-              {user.role === 'STUDENT' && (
+              {user.role === 'STUDENT' && !enrolled.includes(c.id) && (
                 <button
                   className="primary full-btn"
-                  disabled={enrolling!==null||enrolled.includes(c.id)}
+                  disabled={enrolling!==null}
                   onClick={() => enroll(c.id)}
                 >
-                  {enrolled.includes(c.id) ? 'Enrolled' : 'Enroll now'}
+                  Enroll now
                 </button>
               )}
             </div>
