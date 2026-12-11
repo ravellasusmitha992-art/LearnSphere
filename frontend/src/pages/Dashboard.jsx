@@ -102,7 +102,7 @@ export default function Dashboard() {
             <div className="course-body">
               <span className="level">Level: {c.level}</span>
               <h3>Course: {c.title}</h3>
-              <p>Instructor: {c.instructor}</p>
+              <p>Course instructor: {c.instructor}</p>
 
               <div className="course-meta">
                 <span>{c.durationHours || '—'} course duration</span>
