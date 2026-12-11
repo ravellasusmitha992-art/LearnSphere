@@ -1,6 +1,6 @@
 
 import { useEffect, useMemo, useState } from 'react';
-import { Search, X, BookOpen, Clock, Users, Share2 } from 'lucide-react';
+import { Search, X, BookOpen, Clock, Users, Share2, Bookmark } from 'lucide-react';
 
 import api from '../api';
 import { useAuth } from '../AuthContext';
@@ -175,6 +175,22 @@ export default function Courses() {
               >
                 <Share2 size={16} />
               </button>
+              {user.role === 'STUDENT' && (
+                <button
+                  type="button"
+                  className="icon-action course-bookmark"
+                  aria-label={saved.includes(c.id) ? `Remove bookmark from ${c.title}` : `Bookmark ${c.title}`}
+                  aria-pressed={saved.includes(c.id)}
+                  title={saved.includes(c.id) ? 'Remove bookmark' : 'Bookmark course'}
+                  disabled={saving !== null}
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    toggleSaved(c.id);
+                  }}
+                >
+                  <Bookmark size={16} fill={saved.includes(c.id) ? 'currentColor' : 'none'} />
+                </button>
+              )}
             </div>
 
             <div className="course-body">
@@ -197,7 +213,6 @@ export default function Courses() {
                 </span>
               </div>
 
-              {user.role==='STUDENT'&&<button className="secondary full-btn" disabled={saving!==null} onClick={()=>toggleSaved(c.id)}>{saved.includes(c.id)?'Remove saved course':'Save for later'}</button>}
               {user.role === 'STUDENT' && !enrolled.includes(c.id) && (
                 <button
                   className="primary full-btn"
