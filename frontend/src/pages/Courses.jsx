@@ -26,6 +26,7 @@ export default function Courses() {
   const [saving,setSaving]=useState(null);
   const [enrolling,setEnrolling]=useState(null);
   async function toggleSaved(id){setSaving(id);try{if(saved.includes(id)){await api.delete(`/bookmarks/${id}`);setSaved(old=>old.filter(x=>x!==id));}else{await api.put(`/bookmarks/${id}`);setSaved(old=>[...old,id]);}}catch(e){setMsg(e.response?.data?.message||'Unable to update saved courses.');}finally{setSaving(null);}}
+  const [shareFeedback, setShareFeedback] = useState(null);
   const [q, setQ] = useState('');
   const [category, setCategory] = useState('All');
   const [level, setLevel] = useState('All');
@@ -53,6 +54,12 @@ export default function Courses() {
       document.getElementById(targetId)?.scrollIntoView({ block: 'center' });
     }
   }, [courses]);
+
+  useEffect(() => {
+    if (!shareFeedback) return;
+    const timer = setTimeout(() => setShareFeedback(null), 2000);
+    return () => clearTimeout(timer);
+  }, [shareFeedback]);
 
   const categories = [
     'All',
@@ -85,10 +92,12 @@ export default function Courses() {
   }
 
   async function shareCourse(course) {
+    clearShareFeedback();
     const url = `${window.location.origin}/courses#course-${course.id}`;
     if (typeof navigator.share === 'function') {
       try {
         await navigator.share({ title: course.title, url });
+        showShareFeedback(course.id, 'Shared successfully!');
       } catch (error) {
         if (error?.name !== 'AbortError') {
           setMsg('Unable to share course link.');
@@ -99,10 +108,19 @@ export default function Courses() {
 
     try {
       await navigator.clipboard.writeText(url);
-      setMsg('Course link copied to clipboard.');
+      showShareFeedback(course.id, 'Link copied!');
     } catch {
       setMsg('Unable to copy course link.');
     }
+  }
+
+  function clearShareFeedback() {
+    setShareFeedback(null);
+  }
+
+  function showShareFeedback(courseId, message) {
+    clearShareFeedback();
+    setShareFeedback({ courseId, message });
   }
 
   return (
@@ -186,6 +204,11 @@ export default function Courses() {
               >
                 <Share2 size={16} />
               </button>
+              {shareFeedback?.courseId === c.id && (
+                <span className="course-share-feedback" role="status">
+                  {shareFeedback.message}
+                </span>
+              )}
               {user.role === 'STUDENT' && (
                 <button
                   type="button"
