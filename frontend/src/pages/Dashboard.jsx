@@ -58,7 +58,7 @@ export default function Dashboard() {
         </div>
 
         <Link className="primary" to="/courses">
-          Find courses <ArrowUpRight size={16} />
+          Browse courses <ArrowUpRight size={16} />
         </Link>
       </div>
 
@@ -82,12 +82,12 @@ export default function Dashboard() {
 
       <div className="section-title">
         <div>
-          <p className="kicker">POPULAR COURSES</p>
-          <h2>Featured Learning Courses</h2>
+          <p className="kicker">COURSE LIBRARY</p>
+          <h2>Available Courses</h2>
         </div>
 
         <Link to="/courses" className="text-link">
-          Browse course catalogue <ArrowUpRight size={15} />
+          Explore all courses <ArrowUpRight size={15} />
         </Link>
       </div>
 
@@ -96,7 +96,7 @@ export default function Dashboard() {
           <article className="course-card" key={c.id}>
             <div className="course-cover">
               <BookOpen size={30} />
-              <span>{c.category}</span>
+              <span>Category: {c.category}</span>
             </div>
 
             <div className="course-body">
@@ -105,8 +105,8 @@ export default function Dashboard() {
               <p>Instructor: {c.instructor}</p>
 
               <div className="course-meta">
-                <span>{c.durationHours || '—'} total learning hours</span>
-                <span>{c.enrolledCount} enrolled learners</span>
+                <span>{c.durationHours || '—'} course duration</span>
+                <span>{c.enrolledCount} students enrolled</span>
               </div>
             </div>
           </article>
